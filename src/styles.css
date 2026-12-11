@@ -1,0 +1,269 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: 0 10px 30px -12px color-mix(in oklab, var(--primary) 22%, transparent);
+  --shadow-soft: 0 4px 14px -6px color-mix(in oklab, var(--primary) 14%, transparent);
+  --gradient-brand: linear-gradient(
+    135deg,
+    #0063B0 0%,
+    #16459D 100%
+  );
+  --gradient-warm: linear-gradient(
+    180deg,
+    #FFFFFF 0%,
+    #F5FAF8 100%
+  );
+}
+
+:root {
+  --radius: 1rem;
+  /* Clean white #FFFFFF */
+  --background: #FFFFFF;
+  --foreground: #14263C;
+  --card: #FFFFFF;
+  --card-foreground: #14263C;
+  /* Primary Blue #0063B0 & Deep Blue #16459D */
+  --primary: #0063B0;
+  --primary-foreground: #FFFFFF;
+  --primary-soft: #EBF5FC;
+  --secondary: #F5FAF8;
+  --secondary-foreground: #16459D;
+  --muted: #F5FAF8;
+  --muted-foreground: #4D6278;
+  --accent: #E8F7EE;
+  --accent-foreground: #16459D;
+  /* Green #59BB5B & Lime #A9D04B */
+  --gold: #59BB5B;
+  --gold-foreground: #14263C;
+  --brand-deep: #16459D;
+  --brand-cyan: #04AEBB;
+  --brand-green: #59BB5B;
+  --brand-lime: #A9D04B;
+  --border: #DCE7EC;
+  --input: #DCE7EC;
+  --ring: #0063B0;
+  --destructive: #0063B0;
+  --destructive-foreground: #FFFFFF;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-image: var(--gradient-warm);
+    min-height: 100dvh;
+  }
+}
+
+@utility safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+@utility safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.review-card {
+  background:
+    radial-gradient(
+      120% 140% at 100% 0%,
+      color-mix(in oklab, var(--gold) 12%, transparent) 0%,
+      transparent 55%
+    ),
+    linear-gradient(180deg, #ffffff 0%, color-mix(in oklab, var(--primary) 3%, #ffffff) 100%);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.9) inset,
+    0 20px 40px -22px color-mix(in oklab, var(--primary) 30%, transparent),
+    0 4px 10px -6px color-mix(in oklab, var(--primary) 18%, transparent);
+}
+
+.chip {
+  will-change: transform;
+}
+
+.chip--active {
+  animation: chip-pop 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes chip-pop {
+  0% {
+    transform: scale(0.9);
+  }
+
+  60% {
+    transform: scale(1.04);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.cta-halo {
+  position: relative;
+}
+
+.cta-halo::before {
+  content: "";
+  position: absolute;
+  inset: -24px -12px -4px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--background) 0%, transparent) 0%,
+    var(--background) 55%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes google-shine {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  60% {
+    transform: translateX(220%);
+  }
+
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.google-btn {
+  background-color: #4285f4;
+  border: 1px solid #4285f4;
+  color: #fff;
+  box-shadow:
+    0 8px 20px -8px rgba(66, 133, 244, 0.55),
+    0 2px 6px -2px rgba(66, 133, 244, 0.35);
+  transition:
+    transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 220ms ease,
+    background-color 180ms ease;
+}
+
+.google-btn:hover:not(:disabled) {
+  background-color: #3b78e0;
+  box-shadow:
+    0 14px 28px -10px rgba(66, 133, 244, 0.65),
+    0 4px 10px -3px rgba(66, 133, 244, 0.45);
+  transform: translateY(-1px);
+}
+
+.google-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+  box-shadow: 0 6px 14px -8px rgba(66, 133, 244, 0.55);
+}
+
+.google-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(90deg, #4285f4, #ea4335, #fbbc05, #34a853, #4285f4);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+.google-btn:hover::before {
+  opacity: 0.9;
+}
+
+.google-btn__shine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  transform: translateX(-120%);
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(234, 67, 53, 0.35) 25%,
+    rgba(251, 188, 5, 0.45) 45%,
+    rgba(52, 168, 83, 0.4) 65%,
+    rgba(255, 255, 255, 0.55) 80%,
+    transparent 100%
+  );
+  filter: blur(6px);
+  mix-blend-mode: screen;
+  animation: google-shine 3.4s ease-in-out infinite;
+  animation-delay: 1.2s;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .google-btn__shine {
+    animation: none;
+    opacity: 0;
+  }
+
+  .google-btn:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+@keyframes yt-progress {
+  0% {
+    transform: translateX(-100%) scaleX(0.35);
+  }
+  50% {
+    transform: translateX(0%) scaleX(0.65);
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.35);
+  }
+}
+
+.yt-loader-bar {
+  transform-origin: left center;
+  animation: yt-progress 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
