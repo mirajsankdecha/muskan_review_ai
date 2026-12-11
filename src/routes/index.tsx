@@ -46,12 +46,12 @@ const GOOGLE_REVIEW_URL =
 type Chip = { label: string; icon: string };
 
 const DEPARTMENT_DOCTORS: Record<string, string[]> = {
-  "Gynecology / Obstetrics": ["Dr. Usha Shah"],
-  "Pediatrics / Child Health": ["Dr. Ovesh Isani"],
-  "Chest & Respiratory": ["Dr. Irbaz Turk"],
-  "GI & HPB / Gastroenterology": ["Dr. Varun Bazaz"],
-  "Heart Care / Lifestyle Disorders": ["Dr. Ankit Chellani"],
-  "General Medicine": [],
+  Gynecology: ["Dr. Usha Shah"],
+  Pediatrics: ["Dr. Ovesh Isani"],
+  "Chest & Lungs": ["Dr. Irbaz Turk"],
+  "GI & Liver": ["Dr. Varun Bazaz"],
+  "Heart Care": ["Dr. Ankit Chellani"],
+  "General Med": [],
 };
 
 function getDoctorsForDepartments(depts: string[]): string[] {
@@ -74,12 +74,12 @@ const EXPERIENCES: Chip[] = [
 ];
 
 const SERVICES: Chip[] = [
-  { label: "Gynecology / Obstetrics", icon: "heart" },
-  { label: "Pediatrics / Child Health", icon: "users" },
-  { label: "Chest & Respiratory", icon: "waves" },
-  { label: "GI & HPB / Gastroenterology", icon: "activity" },
-  { label: "Heart Care / Lifestyle Disorders", icon: "shield" },
-  { label: "General Medicine", icon: "stethoscope" },
+  { label: "Gynecology", icon: "heart" },
+  { label: "Pediatrics", icon: "users" },
+  { label: "Chest & Lungs", icon: "waves" },
+  { label: "GI & Liver", icon: "activity" },
+  { label: "Heart Care", icon: "shield" },
+  { label: "General Med", icon: "stethoscope" },
 ];
 
 export const Route = createFileRoute("/")({
