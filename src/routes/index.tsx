@@ -40,8 +40,7 @@ const ICONS: Record<string, LucideIcon> = {
   siren: Siren,
 };
 
-const GOOGLE_REVIEW_URL =
-  "https://www.google.com/search?q=Muskan+General+Hospital+Fathwadi+Ahmedabad+reviews";
+const GOOGLE_REVIEW_URL = "https://g.page/r/CUr0E4l_aX-DEBE/review";
 
 type Chip = { label: string; icon: string };
 
